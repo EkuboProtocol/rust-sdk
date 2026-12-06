@@ -1617,7 +1617,8 @@ impl Pool for ZeroSeedLaunchPool {
     /// requested when the swap reaches a launch bound or the limit, and may be 0. Use
     /// [`ZeroSeedLaunchPool::quote_full_fill`] to refuse partial and zero fills.
     /// `calculated_amount` includes the creator fee: the output net of it for exact input, the
-    /// input grossed up by it for exact output. `fees_paid` is the creator fee.
+    /// input grossed up by it for exact output. `fees_paid` is the creator fee, and `fees` retains it
+    /// as the extension charge in the calculated token.
     fn quote(
         &self,
         params: QuoteParams<Self::Address, Self::State, Self::Meta>,
@@ -1643,6 +1644,9 @@ impl Pool for ZeroSeedLaunchPool {
             execution_resources: swap.resources,
             state_after: swap.state_after,
             fees_paid: swap.fee_amount,
+            // The launch pool has no Core fee; the creator fee is in the calculated token.
+            fees: crate::quoting::types::QuoteFees::default()
+                .add_extension(swap.fee_amount, swap.fee_is_token1),
         })
     }
 

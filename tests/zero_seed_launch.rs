@@ -30,7 +30,7 @@ use ekubo_sdk::{
                 unpack_launch_metadata, validate_claim_recipient,
             },
         },
-        types::{Pool, PoolConfig},
+        types::{Pool, PoolConfig, QuoteFees, QuoteParams, TokenAmount},
     },
 };
 use serde_json::Value;
@@ -1340,6 +1340,24 @@ fn receipt_creation_swap_and_claim_match_the_sdk() {
     assert_eq!(swap.fee_rate, word_u64(&sw[2]));
     assert_eq!(swap.fee_amount, word_u128(&sw[3]));
     assert_eq!(swap.fee_is_token1, word_u128(&sw[4]) == 1);
+    // The quote retains the creator fee as the extension charge in the calculated token.
+    let quote = pool
+        .quote(QuoteParams {
+            token_amount: TokenAmount {
+                token: preview.pool_key.token0,
+                amount: word_i128(&sw[0]),
+            },
+            sqrt_ratio_limit: None,
+            override_state: None,
+            meta: parameters.trading_start,
+        })
+        .unwrap();
+    assert_eq!(quote.fees_paid, swap.fee_amount);
+    assert_eq!(
+        quote.fees,
+        QuoteFees::default().add_extension(swap.fee_amount, swap.fee_is_token1)
+    );
+    assert_eq!(quote.fees.fees1(), swap.fee_amount);
     // CreatorFeesClaimed(poolId, controller, amount0, amount1) moves exactly that fee.
     let claimed = &receipt[7];
     let cw = words(s(claimed, "data"));
