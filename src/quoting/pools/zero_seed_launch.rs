@@ -1135,8 +1135,10 @@ impl ZeroSeedLaunchPool {
         Self::new_math(key, launch, state)
     }
 
-    /// Pure pool math, including synthetic quote arithmetic. This is NOT asset, quote or instance
-    /// approval; service routing must use `new`, never this constructor.
+    /// Pure pool math, including synthetic quote arithmetic. It checks the launch configuration
+    /// against the pool key but NOT the instance or the quote token: a caller that routes with it
+    /// must itself check that the key's extension is the deployment it quotes. Use `new` to also
+    /// require a reviewed ERC-20 quote.
     pub fn new_math(
         key: ZeroSeedLaunchPoolKey,
         launch: ZeroSeedLaunchConfig,
