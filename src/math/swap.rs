@@ -1,4 +1,4 @@
-use crate::math::sqrt_ratio::{next_sqrt_ratio_from_amount0, next_sqrt_ratio_from_amount1};
+use crate::math::sqrt_ratio::next_sqrt_ratio_from_amount1;
 use crate::{
     chain::Chain,
     math::delta::{AmountDeltaError, amount0_delta, amount1_delta},
@@ -110,7 +110,7 @@ pub fn compute_step<C: Chain>(
         next_sqrt_ratio_from_amount1(sqrt_ratio, liquidity, price_impact_amount)
             .map(|next| C::round_sqrt_ratio(next, false))
     } else {
-        next_sqrt_ratio_from_amount0(sqrt_ratio, liquidity, price_impact_amount)
+        C::next_sqrt_ratio_from_amount0(sqrt_ratio, liquidity, price_impact_amount)
             .map(|next| C::round_sqrt_ratio(next, true))
     };
 

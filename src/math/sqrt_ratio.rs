@@ -58,6 +58,32 @@ pub fn next_sqrt_ratio_from_amount0(
     }
 }
 
+/// Starknet Core keeps the full precision of the token0-input denominator.
+#[cfg(feature = "starknet")]
+pub fn starknet_next_sqrt_ratio_from_amount0(
+    sqrt_ratio: U256,
+    liquidity: u128,
+    amount: i128,
+) -> Result<U256, PriceMathError> {
+    use ruint::{UintTryFrom, aliases::U512};
+
+    if amount <= 0 {
+        return next_sqrt_ratio_from_amount0(sqrt_ratio, liquidity, amount);
+    }
+    if liquidity == 0 {
+        return Err(PriceMathError::NoLiquidity);
+    }
+
+    // ceil(L * Q128 * P / (L * Q128 + amount * P)). Both products and the
+    // denominator fit in 512 bits even when the denominator is wider than u256.
+    let scaled_liquidity = U512::from(liquidity) << 128u8;
+    let price = U512::from(sqrt_ratio);
+    let denominator = scaled_liquidity + U512::from(amount.unsigned_abs()) * price;
+    let (quotient, remainder) = (scaled_liquidity * price).div_rem(denominator);
+    U256::uint_try_from(quotient + U512::from(u8::from(!remainder.is_zero())))
+        .map_err(|_| PriceMathError::Overflow)
+}
+
 pub fn next_sqrt_ratio_from_amount1(
     sqrt_ratio: U256,
     liquidity: u128,
@@ -106,6 +132,21 @@ mod tests {
 
     mod amount0 {
         use super::*;
+
+        #[cfg(feature = "starknet")]
+        #[test]
+        fn cairo_token0_input_with_wide_denominator() {
+            // Cairo Core #202: amount * price + scaled liquidity exceeds u256.
+            let price = uint!(2664380729359047878130455396782445615002136682488425930791_U256);
+            assert_eq!(
+                starknet_next_sqrt_ratio_from_amount0(
+                    price,
+                    42531265332720989308560689227437612046,
+                    7478763362817280620612385270656745576,
+                ),
+                Ok(uint!(1935164803785000531764469386445244376423_U256)),
+            );
+        }
 
         #[test]
         fn add_price_goes_down() {

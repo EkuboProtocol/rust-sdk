@@ -682,7 +682,7 @@ mod tests {
         );
     });
 
-    chain_test!(non_zero_sale_rate_token0_quote_token1, {
+    chain_test!(non_zero_sale_rate_token0_quote_token1, |chain| {
         let pool = build_pool::<ChainTy>(
             to_sqrt_ratio::<ChainTy>(1).unwrap(),
             1_000_000,
@@ -720,7 +720,14 @@ mod tests {
                     .twamm
                     .virtual_order_delta_times_crossed
             ),
-            (998, 0, 0)
+            (
+                match chain {
+                    ChainEnum::Starknet => 999,
+                    ChainEnum::Evm => 998,
+                },
+                0,
+                0
+            )
         );
     });
 
@@ -1057,47 +1064,57 @@ mod tests {
         );
     });
 
-    chain_test!(one_e18_sale_rates_no_sale_rate_deltas_quote_token0, {
-        let pool = build_pool::<ChainTy>(
-            to_sqrt_ratio::<ChainTy>(1).unwrap(),
-            100_000,
-            0,
-            1 << 32,
-            1 << 32,
-            vec![TimeRateDelta {
-                time: u64::MAX,
-                rate_delta0: -(1 << 32),
-                rate_delta1: -(1 << 32),
-            }],
-        );
+    chain_test!(
+        one_e18_sale_rates_no_sale_rate_deltas_quote_token0,
+        |chain| {
+            let pool = build_pool::<ChainTy>(
+                to_sqrt_ratio::<ChainTy>(1).unwrap(),
+                100_000,
+                0,
+                1 << 32,
+                1 << 32,
+                vec![TimeRateDelta {
+                    time: u64::MAX,
+                    rate_delta0: -(1 << 32),
+                    rate_delta1: -(1 << 32),
+                }],
+            );
 
-        let quote = pool
-            .quote(QuoteParams {
-                token_amount: TokenAmount {
-                    amount: 1000,
-                    token: ChainTy::zero_address(),
-                },
-                sqrt_ratio_limit: None,
-                meta: 32,
-                override_state: None,
-            })
-            .unwrap();
+            let quote = pool
+                .quote(QuoteParams {
+                    token_amount: TokenAmount {
+                        amount: 1000,
+                        token: ChainTy::zero_address(),
+                    },
+                    sqrt_ratio_limit: None,
+                    meta: 32,
+                    override_state: None,
+                })
+                .unwrap();
 
-        assert_eq!(
-            (
-                quote.calculated_amount,
-                quote
-                    .execution_resources
-                    .twamm
-                    .extra_distinct_bitmap_lookups,
-                quote
-                    .execution_resources
-                    .twamm
-                    .virtual_order_delta_times_crossed
-            ),
-            (989, 0, 0)
-        );
-    });
+            assert_eq!(
+                (
+                    quote.calculated_amount,
+                    quote
+                        .execution_resources
+                        .twamm
+                        .extra_distinct_bitmap_lookups,
+                    quote
+                        .execution_resources
+                        .twamm
+                        .virtual_order_delta_times_crossed
+                ),
+                (
+                    match chain {
+                        ChainEnum::Starknet => 990,
+                        ChainEnum::Evm => 989,
+                    },
+                    0,
+                    0
+                )
+            );
+        }
+    );
 
     chain_test!(
         token0_sale_rate_greater_than_token1_sale_rate_no_sale_rate_deltas_quote_token1,
@@ -1191,7 +1208,7 @@ mod tests {
 
     chain_test!(
         token0_sale_rate_greater_than_token1_sale_rate_no_sale_rate_deltas_quote_token0,
-        {
+        |chain| {
             let pool = build_pool::<ChainTy>(
                 to_sqrt_ratio::<ChainTy>(1).unwrap(),
                 100_000,
@@ -1229,14 +1246,21 @@ mod tests {
                         .twamm
                         .virtual_order_delta_times_crossed
                 ),
-                (983, 0, 0)
+                (
+                    match chain {
+                        ChainEnum::Starknet => 984,
+                        ChainEnum::Evm => 983,
+                    },
+                    0,
+                    0
+                )
             );
         }
     );
 
     chain_test!(
         token1_sale_rate_greater_than_token0_sale_rate_no_sale_rate_deltas_quote_token0,
-        {
+        |chain| {
             let pool = build_pool::<ChainTy>(
                 to_sqrt_ratio::<ChainTy>(1).unwrap(),
                 100_000,
@@ -1274,14 +1298,21 @@ mod tests {
                         .twamm
                         .virtual_order_delta_times_crossed
                 ),
-                (994, 0, 0)
+                (
+                    match chain {
+                        ChainEnum::Starknet => 995,
+                        ChainEnum::Evm => 994,
+                    },
+                    0,
+                    0
+                )
             );
         }
     );
 
     chain_test!(
         sale_rate_deltas_goes_to_zero_halfway_through_execution_quote_token0,
-        {
+        |chain| {
             let pool = build_pool::<ChainTy>(
                 to_sqrt_ratio::<ChainTy>(1).unwrap(),
                 100_000,
@@ -1319,14 +1350,21 @@ mod tests {
                         .twamm
                         .virtual_order_delta_times_crossed
                 ),
-                (989, 0, 1)
+                (
+                    match chain {
+                        ChainEnum::Starknet => 990,
+                        ChainEnum::Evm => 989,
+                    },
+                    0,
+                    1
+                )
             );
         }
     );
 
     chain_test!(
         sale_rate_deltas_doubles_halfway_through_execution_quote_token0,
-        {
+        |chain| {
             let pool = build_pool::<ChainTy>(
                 to_sqrt_ratio::<ChainTy>(1).unwrap(),
                 100_000,
@@ -1371,7 +1409,14 @@ mod tests {
                         .twamm
                         .virtual_order_delta_times_crossed
                 ),
-                (989, 0, 1)
+                (
+                    match chain {
+                        ChainEnum::Starknet => 990,
+                        ChainEnum::Evm => 989,
+                    },
+                    0,
+                    1
+                )
             );
         }
     );
@@ -1575,7 +1620,7 @@ mod tests {
             (
                 match chain {
                     ChainEnum::Evm => 19_993_991_114_278_775_119_579,
-                    ChainEnum::Starknet => 19_993_991_114_278_789_950_510,
+                    ChainEnum::Starknet => 19_993_991_114_278_789_950_511,
                 },
                 10_000_000_000_000_000_000_000,
                 0,
@@ -1611,7 +1656,7 @@ mod tests {
             (
                 match chain {
                     ChainEnum::Evm => 19_985_938_387_207_955_251_606,
-                    ChainEnum::Starknet => 19_985_938_387_207_961_531_114,
+                    ChainEnum::Starknet => 19_985_938_387_207_961_531_115,
                 },
                 10_000_000_000_000_000_000_000,
                 0,

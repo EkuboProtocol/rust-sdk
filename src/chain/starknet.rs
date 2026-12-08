@@ -38,6 +38,13 @@ pub type StarknetConcentratedPoolResources = ConcentratedPoolResources;
 pub type StarknetConcentratedPoolState = ConcentratedPoolState;
 pub type StarknetConcentratedPoolTypeConfig = ConcentratedPoolTypeConfig;
 
+pub use crate::quoting::pools::holder_rewards::{
+    HolderRewardsConstructionError as StarknetHolderRewardsPoolConstructionError,
+    HolderRewardsMeta as StarknetHolderRewardsMeta, HolderRewardsPool as StarknetHolderRewardsPool,
+    HolderRewardsQuoteError as StarknetHolderRewardsPoolQuoteError,
+    HolderRewardsResources as StarknetHolderRewardsPoolResources,
+};
+
 pub type StarknetLimitOrderPool = LimitOrderPool;
 pub type StarknetLimitOrderPoolConstructionError = LimitOrderPoolConstructionError;
 pub type StarknetLimitOrderPoolConfig = LimitOrderPoolConfig;
@@ -167,6 +174,16 @@ impl Chain for Starknet {
 
     fn round_sqrt_ratio(sqrt_ratio: U256, _round_up: bool) -> U256 {
         sqrt_ratio
+    }
+
+    fn next_sqrt_ratio_from_amount0(
+        sqrt_ratio: U256,
+        liquidity: u128,
+        amount: i128,
+    ) -> Result<U256, crate::math::sqrt_ratio::PriceMathError> {
+        crate::math::sqrt_ratio::starknet_next_sqrt_ratio_from_amount0(
+            sqrt_ratio, liquidity, amount,
+        )
     }
 
     fn fee_denominator() -> U256 {
