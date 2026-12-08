@@ -1,0 +1,1055 @@
+{
+  "network": "SN_MAIN",
+  "guard": "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+  "class_hash": "0x51f7efb5896d0cc2bce2d27d62e0e4107bde1d2eae6c1c9f0178832733e23e8",
+  "factory": "0x2a5450922931a27a07659f7f7e3b3e89e0ee484ba7efeabd5e3204365bfeb39",
+  "sdk_version": "ekubo_sdk 4.1.0 (Starknet), quoter-service@41626c3d6212dd3710793dc8deea13c6c4e4e584",
+  "protected_exact_input_counterexample": {
+    "block_number": 19179903,
+    "block_hash": "0x48ce2b4bf16527ec2ad800c2ceacc9b99a59f8d310ab343c7d1957cb3681f43",
+    "launch_tx": "0x2dd9b4202a536403f9c994c175c3bc8c66ef6fa27141651dd7a0529b3faf0c",
+    "gross": "2038899666667410955915",
+    "formula_sdk_output": "19999999999999999999999623",
+    "formula_core_output": "20000000000000000000001843",
+    "cap": "20000000000000000000000000",
+    "sqrt_ratio": "34222482763755238682344027033164928391415",
+    "liquidity": "9754781684621308175490281",
+    "tick": 9221729,
+    "pool": [
+      "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+      "0x53a936d183d5ffd018d8b44c4388723733cce2e380b82e4bbccf881131066f0",
+      "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+      "0x4e20",
+      "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+    ],
+    "lower": -88700000,
+    "upper": 9260000,
+    "token": "0x53a936d183d5ffd018d8b44c4388723733cce2e380b82e4bbccf881131066f0",
+    "symbol": "Tardigrade",
+    "rpc_checks": {
+      "core-price": {
+        "request": {
+          "jsonrpc": "2.0",
+          "method": "starknet_call",
+          "params": [
+            {
+              "contract_address": "0x5dd3d2f4429af886cd1a3b08289dbcea99a294197e9eb43b0e0325b4b",
+              "entry_point_selector": "0x63ecb4395e589622a41a66715a0eac930abc9f0b92c0b1dcda630adfb2bf2d",
+              "calldata": [
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x53a936d183d5ffd018d8b44c4388723733cce2e380b82e4bbccf881131066f0",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+              ]
+            },
+            {
+              "block_hash": "0x48ce2b4bf16527ec2ad800c2ceacc9b99a59f8d310ab343c7d1957cb3681f43"
+            }
+          ],
+          "id": 4
+        },
+        "response": {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x92226ebed2a9d2982163247ddb5618f7",
+            "0x64",
+            "0x8cb661",
+            "0x0"
+          ]
+        }
+      },
+      "core-liquidity": {
+        "request": {
+          "jsonrpc": "2.0",
+          "method": "starknet_call",
+          "params": [
+            {
+              "contract_address": "0x5dd3d2f4429af886cd1a3b08289dbcea99a294197e9eb43b0e0325b4b",
+              "entry_point_selector": "0xa99e1b0ff9d47a610510a60e7494dd5174b28b600c30eee35d157e8688e9a6",
+              "calldata": [
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x53a936d183d5ffd018d8b44c4388723733cce2e380b82e4bbccf881131066f0",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+              ]
+            },
+            {
+              "block_hash": "0x48ce2b4bf16527ec2ad800c2ceacc9b99a59f8d310ab343c7d1957cb3681f43"
+            }
+          ],
+          "id": 4
+        },
+        "response": {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x811a7c654aaaddfca9ce9"
+          ]
+        }
+      },
+      "ordinary-router-at-input": {
+        "request": {
+          "jsonrpc": "2.0",
+          "method": "starknet_call",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x53a936d183d5ffd018d8b44c4388723733cce2e380b82e4bbccf881131066f0",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x6e876abc47d5621e8b",
+                "0x0"
+              ]
+            },
+            {
+              "block_hash": "0x48ce2b4bf16527ec2ad800c2ceacc9b99a59f8d310ab343c7d1957cb3681f43"
+            }
+          ],
+          "id": 4
+        },
+        "response": {
+          "error": {
+            "code": 40,
+            "reason": "launch buy cap exceeded"
+          },
+          "id": 4,
+          "jsonrpc": "2.0"
+        }
+      },
+      "ordinary-router-one-less-input": {
+        "request": {
+          "jsonrpc": "2.0",
+          "method": "starknet_call",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x53a936d183d5ffd018d8b44c4388723733cce2e380b82e4bbccf881131066f0",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x6e876abc47d5621e8a",
+                "0x0"
+              ]
+            },
+            {
+              "block_hash": "0x48ce2b4bf16527ec2ad800c2ceacc9b99a59f8d310ab343c7d1957cb3681f43"
+            }
+          ],
+          "id": 4
+        },
+        "response": {
+          "id": 4,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x1",
+            "0x1",
+            "0x6e876abc47d5621e8a",
+            "0x0",
+            "0x108b2a2c28029093ffe148",
+            "0x1"
+          ]
+        }
+      }
+    },
+    "sdk_actual_output": "19999999999999999999999623",
+    "timestamp": 1796727905
+  },
+  "expiry_headers": {
+    "ends_at": 1796728001,
+    "before": {
+      "block_number": 19179960,
+      "block_hash": "0x65ff2c9ba9336d715ec94556ad2c7484f1e3936d51ee27bb0267b026b738d54",
+      "timestamp": 1796728000,
+      "parent_hash": "0xdc24009e9e1783bf78a3c5ac4e43a6d326314c6fa8e7646d948998c48c0b0d"
+    },
+    "after": {
+      "block_number": 19179961,
+      "block_hash": "0x26b7c1940ccb89c099533aee165b693d88e0690cb8bab7df1f4840aac0160ea",
+      "timestamp": 1796728002,
+      "parent_hash": "0x65ff2c9ba9336d715ec94556ad2c7484f1e3936d51ee27bb0267b026b738d54"
+    }
+  },
+  "expiry_router_and_core_calls": {
+    "price": {
+      "before": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x5dd3d2f4429af886cd1a3b08289dbcea99a294197e9eb43b0e0325b4b",
+              "entry_point_selector": "0x63ecb4395e589622a41a66715a0eac930abc9f0b92c0b1dcda630adfb2bf2d",
+              "calldata": [
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+              ]
+            },
+            {
+              "block_hash": "0x65ff2c9ba9336d715ec94556ad2c7484f1e3936d51ee27bb0267b026b738d54"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x79e3a84fb8f3b2f04bf86bb9421b2777",
+            "0x65",
+            "0x8cfc63",
+            "0x0"
+          ]
+        }
+      },
+      "after": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x5dd3d2f4429af886cd1a3b08289dbcea99a294197e9eb43b0e0325b4b",
+              "entry_point_selector": "0x63ecb4395e589622a41a66715a0eac930abc9f0b92c0b1dcda630adfb2bf2d",
+              "calldata": [
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+              ]
+            },
+            {
+              "block_hash": "0x26b7c1940ccb89c099533aee165b693d88e0690cb8bab7df1f4840aac0160ea"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x79e3a84fb8f3b2f04bf86bb9421b2777",
+            "0x65",
+            "0x8cfc63",
+            "0x0"
+          ]
+        }
+      }
+    },
+    "liquidity": {
+      "before": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x5dd3d2f4429af886cd1a3b08289dbcea99a294197e9eb43b0e0325b4b",
+              "entry_point_selector": "0xa99e1b0ff9d47a610510a60e7494dd5174b28b600c30eee35d157e8688e9a6",
+              "calldata": [
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+              ]
+            },
+            {
+              "block_hash": "0x65ff2c9ba9336d715ec94556ad2c7484f1e3936d51ee27bb0267b026b738d54"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x7fd1a0d54b63a6c55d3a8"
+          ]
+        }
+      },
+      "after": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x5dd3d2f4429af886cd1a3b08289dbcea99a294197e9eb43b0e0325b4b",
+              "entry_point_selector": "0xa99e1b0ff9d47a610510a60e7494dd5174b28b600c30eee35d157e8688e9a6",
+              "calldata": [
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+              ]
+            },
+            {
+              "block_hash": "0x26b7c1940ccb89c099533aee165b693d88e0690cb8bab7df1f4840aac0160ea"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x7fd1a0d54b63a6c55d3a8"
+          ]
+        }
+      }
+    },
+    "buy-exact-in": {
+      "before": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0xde0b6b3a7640000",
+                "0x0"
+              ]
+            },
+            {
+              "block_hash": "0x65ff2c9ba9336d715ec94556ad2c7484f1e3936d51ee27bb0267b026b738d54"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x1",
+            "0x1",
+            "0xde0b6b3a7640000",
+            "0x0",
+            "0x228a2ad6b9f8ebbc34c",
+            "0x1"
+          ]
+        }
+      },
+      "after": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0xde0b6b3a7640000",
+                "0x0"
+              ]
+            },
+            {
+              "block_hash": "0x26b7c1940ccb89c099533aee165b693d88e0690cb8bab7df1f4840aac0160ea"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x1",
+            "0x1",
+            "0xde0b6b3a7640000",
+            "0x0",
+            "0x228a2ad6b9f8ebbc34c",
+            "0x1"
+          ]
+        }
+      }
+    },
+    "buy-exact-out-at-cap": {
+      "before": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x108b2a2c28029094000000",
+                "0x1"
+              ]
+            },
+            {
+              "block_hash": "0x65ff2c9ba9336d715ec94556ad2c7484f1e3936d51ee27bb0267b026b738d54"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x1",
+            "0x1",
+            "0x6c9168f9b53ae93ec1",
+            "0x0",
+            "0x108b2a2c28029094000000",
+            "0x1"
+          ]
+        }
+      },
+      "after": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x108b2a2c28029094000000",
+                "0x1"
+              ]
+            },
+            {
+              "block_hash": "0x26b7c1940ccb89c099533aee165b693d88e0690cb8bab7df1f4840aac0160ea"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x1",
+            "0x1",
+            "0x6c9168f9b53ae93ec1",
+            "0x0",
+            "0x108b2a2c28029094000000",
+            "0x1"
+          ]
+        }
+      }
+    },
+    "buy-exact-out-one-over": {
+      "before": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x108b2a2c28029094000001",
+                "0x1"
+              ]
+            },
+            {
+              "block_hash": "0x65ff2c9ba9336d715ec94556ad2c7484f1e3936d51ee27bb0267b026b738d54"
+            }
+          ]
+        },
+        "response": {
+          "error": {
+            "code": 40,
+            "reason": "launch buy cap exceeded"
+          },
+          "id": 11,
+          "jsonrpc": "2.0"
+        }
+      },
+      "after": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x108b2a2c28029094000001",
+                "0x1"
+              ]
+            },
+            {
+              "block_hash": "0x26b7c1940ccb89c099533aee165b693d88e0690cb8bab7df1f4840aac0160ea"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x1",
+            "0x1",
+            "0x6c9168f9b53ae93ec1",
+            "0x0",
+            "0x108b2a2c28029094000001",
+            "0x1"
+          ]
+        }
+      }
+    },
+    "sell-exact-in": {
+      "before": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0xde0b6b3a7640000",
+                "0x0"
+              ]
+            },
+            {
+              "block_hash": "0x65ff2c9ba9336d715ec94556ad2c7484f1e3936d51ee27bb0267b026b738d54"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x1",
+            "0x1",
+            "0x577081e0c05e",
+            "0x1",
+            "0xde0b6b3a7640000",
+            "0x0"
+          ]
+        }
+      },
+      "after": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0xde0b6b3a7640000",
+                "0x0"
+              ]
+            },
+            {
+              "block_hash": "0x26b7c1940ccb89c099533aee165b693d88e0690cb8bab7df1f4840aac0160ea"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x1",
+            "0x1",
+            "0x577081e0c05e",
+            "0x1",
+            "0xde0b6b3a7640000",
+            "0x0"
+          ]
+        }
+      }
+    },
+    "sell-exact-out": {
+      "before": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x2386f26fc10000",
+                "0x1"
+              ]
+            },
+            {
+              "block_hash": "0x65ff2c9ba9336d715ec94556ad2c7484f1e3936d51ee27bb0267b026b738d54"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x1",
+            "0x1",
+            "0x2386f26fc10000",
+            "0x1",
+            "0x5a37cae14b5fe70ac",
+            "0x0"
+          ]
+        }
+      },
+      "after": {
+        "request": {
+          "id": 11,
+          "method": "starknet_call",
+          "jsonrpc": "2.0",
+          "params": [
+            {
+              "contract_address": "0x04505a9f06f2bd639b6601f37a4dc0908bb70e8e0e0c34b1220827d64f4fc066",
+              "entry_point_selector": "0x38ad53218834f943da60c8bafd36c36692dcb35e6d76bdd93202f5c04c0baff",
+              "calldata": [
+                "0x1",
+                "0x1",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+                "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+                "0x4e20",
+                "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d",
+                "0x0",
+                "0x0",
+                "0x0",
+                "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+                "0x2386f26fc10000",
+                "0x1"
+              ]
+            },
+            {
+              "block_hash": "0x26b7c1940ccb89c099533aee165b693d88e0690cb8bab7df1f4840aac0160ea"
+            }
+          ]
+        },
+        "response": {
+          "id": 11,
+          "jsonrpc": "2.0",
+          "result": [
+            "0x1",
+            "0x1",
+            "0x2386f26fc10000",
+            "0x1",
+            "0x5a37cae14b5fe70ac",
+            "0x0"
+          ]
+        }
+      }
+    }
+  },
+  "sdk_quote_comparisons": [
+    {
+      "case": "ordinary-router-at-cap",
+      "block": 19179424,
+      "specified": "-20000000000000000000000000",
+      "specified_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "launch_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "pool_key": [
+        "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+        "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+        "0x4e20",
+        "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+      ],
+      "pool_state": {
+        "sqrt_price": "34893506341371976698155562476017142861059",
+        "liquidity": "9657720033407323489031080",
+        "tick": 9260565,
+        "lower": -88700000,
+        "upper": 9280000,
+        "position_liquidity": "9657720033407323489031080"
+      },
+      "router_pool_deltas": [
+        "1960852587628184970257",
+        "-20000000000000000000000000"
+      ],
+      "router_error": null,
+      "block_hash": "0x6a386ee1cb3303c8de1ca95ad0253cf857c4c317060a4116107c182fed309e2",
+      "timestamp": 1796727101,
+      "launch_timestamp": 1796727101
+    },
+    {
+      "case": "ordinary-router-buy-exact-input-over",
+      "block": 19179424,
+      "specified": "10000000000000000000000",
+      "specified_token": "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+      "launch_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "pool_key": [
+        "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+        "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+        "0x4e20",
+        "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+      ],
+      "pool_state": {
+        "sqrt_price": "34893506341371976698155562476017142861059",
+        "liquidity": "9657720033407323489031080",
+        "tick": 9260565,
+        "lower": -88700000,
+        "upper": 9280000,
+        "position_liquidity": "9657720033407323489031080"
+      },
+      "router_pool_deltas": null,
+      "router_error": "launch buy cap exceeded",
+      "block_hash": "0x6a386ee1cb3303c8de1ca95ad0253cf857c4c317060a4116107c182fed309e2",
+      "timestamp": 1796727101,
+      "launch_timestamp": 1796727101
+    },
+    {
+      "case": "ordinary-router-buy-exact-input",
+      "block": 19179424,
+      "specified": "1000000000000000000",
+      "specified_token": "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+      "launch_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "pool_key": [
+        "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+        "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+        "0x4e20",
+        "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+      ],
+      "pool_state": {
+        "sqrt_price": "34893506341371976698155562476017142861059",
+        "liquidity": "9657720033407323489031080",
+        "tick": 9260565,
+        "lower": -88700000,
+        "upper": 9280000,
+        "position_liquidity": "9657720033407323489031080"
+      },
+      "router_pool_deltas": [
+        "1000000000000000000",
+        "-10409765940181977729771"
+      ],
+      "router_error": null,
+      "block_hash": "0x6a386ee1cb3303c8de1ca95ad0253cf857c4c317060a4116107c182fed309e2",
+      "timestamp": 1796727101,
+      "launch_timestamp": 1796727101
+    },
+    {
+      "case": "ordinary-router-one-over",
+      "block": 19179424,
+      "specified": "-20000000000000000000000001",
+      "specified_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "launch_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "pool_key": [
+        "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+        "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+        "0x4e20",
+        "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+      ],
+      "pool_state": {
+        "sqrt_price": "34893506341371976698155562476017142861059",
+        "liquidity": "9657720033407323489031080",
+        "tick": 9260565,
+        "lower": -88700000,
+        "upper": 9280000,
+        "position_liquidity": "9657720033407323489031080"
+      },
+      "router_pool_deltas": null,
+      "router_error": "launch buy cap exceeded",
+      "block_hash": "0x6a386ee1cb3303c8de1ca95ad0253cf857c4c317060a4116107c182fed309e2",
+      "timestamp": 1796727101,
+      "launch_timestamp": 1796727101
+    },
+    {
+      "case": "ordinary-router-over-after-expiry",
+      "block": 19180274,
+      "specified": "-20000000000000000000000001",
+      "specified_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "launch_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "pool_key": [
+        "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+        "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+        "0x4e20",
+        "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+      ],
+      "pool_state": {
+        "sqrt_price": "32986436246962610370391999645621739804720",
+        "liquidity": "9657720033407323489031080",
+        "tick": 9148156,
+        "lower": -88700000,
+        "upper": 9280000,
+        "position_liquidity": "9657720033407323489031080"
+      },
+      "router_pool_deltas": [
+        "2196752866767992400988",
+        "-20000000000000000000000001"
+      ],
+      "router_error": null,
+      "block_hash": "0x61204efa3dbac6ff177e9666401ba94d01923347466a72456053180844425d7",
+      "timestamp": 1796728529,
+      "launch_timestamp": 1796727101
+    },
+    {
+      "case": "ordinary-router-sell-exact-in-full",
+      "block": 19179424,
+      "specified": "1000000000000000000",
+      "specified_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "launch_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "pool_key": [
+        "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+        "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+        "0x4e20",
+        "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+      ],
+      "pool_state": {
+        "sqrt_price": "34893506341371976698155562476017142861059",
+        "liquidity": "9657720033407323489031080",
+        "tick": 9260565,
+        "lower": -88700000,
+        "upper": 9280000,
+        "position_liquidity": "9657720033407323489031080"
+      },
+      "router_pool_deltas": [
+        "-94150983068615",
+        "1000000000000000000"
+      ],
+      "router_error": null,
+      "block_hash": "0x6a386ee1cb3303c8de1ca95ad0253cf857c4c317060a4116107c182fed309e2",
+      "timestamp": 1796727101,
+      "launch_timestamp": 1796727101
+    },
+    {
+      "case": "ordinary-router-sell-exact-out",
+      "block": 19179424,
+      "specified": "-10000000000000000",
+      "specified_token": "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+      "launch_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "pool_key": [
+        "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+        "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+        "0x4e20",
+        "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+      ],
+      "pool_state": {
+        "sqrt_price": "34893506341371976698155562476017142861059",
+        "liquidity": "9657720033407323489031080",
+        "tick": 9260565,
+        "lower": -88700000,
+        "upper": 9280000,
+        "position_liquidity": "9657720033407323489031080"
+      },
+      "router_pool_deltas": [
+        "-10000000000000000",
+        "106212391266120223748"
+      ],
+      "router_error": null,
+      "block_hash": "0x6a386ee1cb3303c8de1ca95ad0253cf857c4c317060a4116107c182fed309e2",
+      "timestamp": 1796727101,
+      "launch_timestamp": 1796727101
+    },
+    {
+      "case": "ordinary-router-sell-protected",
+      "block": 19179424,
+      "specified": "20000000000000000000000001",
+      "specified_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "launch_token": "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+      "pool_key": [
+        "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+        "0x4fe8fb93f221f6112f4e2bb617e3d6ca6371998917d66f20a875878db2a2ca6",
+        "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+        "0x4e20",
+        "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+      ],
+      "pool_state": {
+        "sqrt_price": "34893506341371976698155562476017142861059",
+        "liquidity": "9657720033407323489031080",
+        "tick": 9260565,
+        "lower": -88700000,
+        "upper": 9280000,
+        "position_liquidity": "9657720033407323489031080"
+      },
+      "router_pool_deltas": [
+        "-910776706081456499999",
+        "9768036551824530972830916"
+      ],
+      "router_error": null,
+      "block_hash": "0x6a386ee1cb3303c8de1ca95ad0253cf857c4c317060a4116107c182fed309e2",
+      "timestamp": 1796727101,
+      "launch_timestamp": 1796727101
+    },
+    {
+      "case": "strkbtc-quote-exact-out",
+      "block": 19189011,
+      "specified": "-20000000000000000000000000",
+      "specified_token": "0x3584576728f66054cd6a436f27cd6265f472ae70eed95274d77f5ccdfa60fea",
+      "launch_token": "0x3584576728f66054cd6a436f27cd6265f472ae70eed95274d77f5ccdfa60fea",
+      "pool_key": [
+        "0x3584576728f66054cd6a436f27cd6265f472ae70eed95274d77f5ccdfa60fea",
+        "0x787150e306e6eae6e3f79dea881770e8bbff2c1b8eb490f969669ee945b3135",
+        "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+        "0x4e20",
+        "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+      ],
+      "pool_state": {
+        "sqrt_price": "36339972135612899991005161635",
+        "liquidity": "103651323830306318",
+        "tick": -45920270,
+        "lower": -45980000,
+        "upper": 88700000,
+        "position_liquidity": "103651323830306318"
+      },
+      "router_pool_deltas": [
+        "-20000000000000000000000000",
+        "235250"
+      ],
+      "router_error": null,
+      "block_hash": "0x363be56fdda5d89bc8474736c41f9f415682ab435b72daf70b6cb72815daa4d",
+      "timestamp": 1796743210,
+      "launch_timestamp": 1796742905
+    },
+    {
+      "case": "strkbtc-quote-over",
+      "block": 19189011,
+      "specified": "-20000000000000000000000001",
+      "specified_token": "0x3584576728f66054cd6a436f27cd6265f472ae70eed95274d77f5ccdfa60fea",
+      "launch_token": "0x3584576728f66054cd6a436f27cd6265f472ae70eed95274d77f5ccdfa60fea",
+      "pool_key": [
+        "0x3584576728f66054cd6a436f27cd6265f472ae70eed95274d77f5ccdfa60fea",
+        "0x787150e306e6eae6e3f79dea881770e8bbff2c1b8eb490f969669ee945b3135",
+        "0x28f5c28f5c28f5c28f5c28f5c28f5c2",
+        "0x4e20",
+        "0x3963838671c146c90df69e2c98ecb6c54ea6ec9c8610ebf4709c6809706ee0d"
+      ],
+      "pool_state": {
+        "sqrt_price": "36339972135612899991005161635",
+        "liquidity": "103651323830306318",
+        "tick": -45920270,
+        "lower": -45980000,
+        "upper": 88700000,
+        "position_liquidity": "103651323830306318"
+      },
+      "router_pool_deltas": null,
+      "router_error": "launch buy cap exceeded",
+      "block_hash": "0x363be56fdda5d89bc8474736c41f9f415682ab435b72daf70b6cb72815daa4d",
+      "timestamp": 1796743210,
+      "launch_timestamp": 1796742905
+    }
+  ]
+}

@@ -41,6 +41,15 @@ pub trait Chain:
     /// given direction. Ratios too large to store round to [`U256::MAX`].
     fn round_sqrt_ratio(sqrt_ratio: U256, round_up: bool) -> U256;
 
+    /// Computes the next Q128 price for a token0 swap step, before storage rounding.
+    fn next_sqrt_ratio_from_amount0(
+        sqrt_ratio: U256,
+        liquidity: u128,
+        amount: i128,
+    ) -> Result<U256, crate::math::sqrt_ratio::PriceMathError> {
+        crate::math::sqrt_ratio::next_sqrt_ratio_from_amount0(sqrt_ratio, liquidity, amount)
+    }
+
     fn fee_denominator() -> U256;
     fn fee_bits() -> u8;
 
