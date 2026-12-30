@@ -9,93 +9,71 @@ on:
 env:
   CARGO_TERM_COLOR: always
 
-jobs:
-  fmt:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt
-      - name: fmt
-        run: cargo fmt --check --all --verbose
+concurrency:
+  group: rust-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
-  clippy:
+jobs:
+  check:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: std
-            args: ""
-          - name: no-std
-            args: "--no-default-features --features no_std"
+        partition: [1, 2]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: features-${{ matrix.partition }}
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-hack@0.6.48
+      - name: check
+        run: cargo hack check --feature-powerset --at-least-one-of std,no_std --mutually-exclusive-features std,no_std --mutually-exclusive-features evm-alloy-0_6,evm-alloy-1 --group-features std,default --no-dev-deps --partition ${{ matrix.partition }}/${{ strategy.job-total }} --verbose
+
+  test-std:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: fmt
+        run: cargo fmt --check --all --verbose
+      - name: build
+        if: ${{ !cancelled() }}
+        run: cargo build --features serde,evm,starknet --verbose
+      - name: test
+        if: ${{ !cancelled() }}
+        run: cargo test --features evm,starknet,serde --verbose
+      - name: clippy
+        if: ${{ !cancelled() }}
+        run: cargo clippy --features evm,starknet,serde --workspace -- -D warnings
+
+  test-no-std:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+          targets: thumbv7em-none-eabihf
       - uses: Swatinem/rust-cache@v2
-        with:
-          key: ${{ matrix.name }}
-      - name: clippy (${{ matrix.name }})
-        run: cargo clippy --features evm,starknet,serde ${{ matrix.args }} --workspace -- -D warnings # TODO -W clippy::pedantic
-
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      - uses: taiki-e/install-action@v2
-        with:
-          tool: cargo-hack
-      - name: check
-        run: cargo hack check --feature-powerset --at-least-one-of std,no_std --mutually-exclusive-features std,no_std --mutually-exclusive-features evm-alloy-0_6,evm-alloy-1 --group-features std,default --no-dev-deps --verbose
-
-  build-std:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      - name: build
-        run: cargo build --features serde,evm,starknet --verbose
-
-  build-no-std:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      - name: Add no_std target
-        run: rustup target add thumbv7em-none-eabihf
-      - name: build
+      - name: Cross-compile for ARM
         run: cargo build --target thumbv7em-none-eabihf --no-default-features --features no_std,serde,evm,starknet --verbose
-
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: std
-            args: ""
-          - name: no-std
-            args: "--no-default-features --features no_std"
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-        with:
-          key: ${{ matrix.name }}
-      - name: test
-        run: cargo test --features evm,starknet,serde ${{ matrix.args }} --verbose
+      - name: Run no_std tests on the host
+        if: ${{ !cancelled() }}
+        run: cargo test --features evm,starknet,serde --no-default-features --features no_std --verbose
+      - name: clippy
+        if: ${{ !cancelled() }}
+        run: cargo clippy --features evm,starknet,serde --no-default-features --features no_std --workspace -- -D warnings
 
   minimal-versions:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@nightly
       - uses: Swatinem/rust-cache@v2
       - name: Resolve minimal versions
